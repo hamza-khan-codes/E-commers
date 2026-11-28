@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Font aliases */
+  --font-label-sm: "Plus Jakarta Sans", sans-serif;
+  --font-label-md: "Plus Jakarta Sans", sans-serif;
+  --font-body-md: "Plus Jakarta Sans", sans-serif;
+
+  /* Typography scale */
+  --text-display-xl: 4.5rem;
+  --text-display-lg: 3.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 0.9375rem;
+  --text-body-sm: 0.8125rem;
+  --text-label-md: 0.75rem;
+  --text-label-sm: 0.6875rem;
+
+  /* Font family */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  /* Background & Foreground */
+  --color-background: #121212;
+  --color-foreground: #FAF9F5;
+
+  /* Primary */
+  --color-primary: #FAF9F5;
+  --color-primary-foreground: #121212;
+
+  /* Secondary */
+  --color-secondary: #C85A32;
+  --color-secondary-foreground: #FFFFFF;
+
+  /* Tertiary */
+  --color-tertiary: #A69F91;
+  --color-tertiary-foreground: #121212;
+
+  /* Muted */
+  --color-muted: #242424;
+  --color-muted-foreground: #A09C94;
+
+  /* Accent */
+  --color-accent: #38271F;
+  --color-accent-foreground: #E58A65;
+
+  /* Card */
+  --color-card: #1C1C1C;
+  --color-card-foreground: #FAF9F5;
+
+  /* Border & Input */
+  --color-border: #35332F;
+  --color-input: #35332F;
+  --color-ring: #C85A32;
+
+  /* Status Colors */
+  --color-success: #55A878;
+  --color-warning: #E5AD4E;
+  --color-danger: #E05A5A;
+  --color-info: #72A6CC;
+
+  /* Additional surfaces */
+  --color-surface: #1C1C1C;
+  --color-tertiary-light: #302E29;
+
+  /* Additional palette */
+  --color-ochre-light: #38271F;
+  --color-taupe-light: #302E29;
+  --color-dark: #0B0B0B;
+
+  --animate-shake: shake 0.55s ease-in-out;
+  
+    @keyframes shake {
+  
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+  
+      10%,
+      30%,
+      50%,
+      70%,
+      90% {
+        transform: translateX(-1px);
+      }
+  
+      20%,
+      40%,
+      60%,
+      80% {
+        transform: translateX(12px);
+      }
+    }
+}
+
+/* Global Chrome Autofill Background Fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-muted) inset !important;
+  box-shadow: 0 0 0 1000px var(--color-muted) inset !important;
+
+  -webkit-text-fill-color: var(--color-foreground) !important;
+  caret-color: var(--color-foreground) !important;
+
+  transition: background-color 9999s ease-in-out 0s;
+}

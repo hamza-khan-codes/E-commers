@@ -1,0 +1,67 @@
+@theme {
+    /* Font aliases */
+    --font-label-sm: "Plus Jakarta Sans", sans-serif;
+    --font-label-md: "Plus Jakarta Sans", sans-serif;
+    --font-body-md: "Plus Jakarta Sans", sans-serif;
+
+    /* Typography scale */
+    --text-display-xl: 4.5rem;
+    --text-display-lg: 3.25rem;
+    --text-body-lg: 1.125rem;
+    --text-body-md: 0.9375rem;
+    --text-body-sm: 0.8125rem;
+    --text-label-md: 0.75rem;
+    --text-label-sm: 0.6875rem;
+
+    /* Additional surfaces */
+    --color-surface: #FAF9F5;
+    --color-tertiary-light: #E9E5DC;
+
+    /* Font Family */
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --font-display: "Playfair Display", serif;
+
+    /* Background & Foreground */
+    --color-background: #FAF9F5;
+    --color-foreground: #121212;
+
+    /* Primary */
+    --color-primary: #121212;
+    --color-primary-foreground: #FAF9F5;
+
+    /* Secondary */
+    --color-secondary: #C85A32;
+    --color-secondary-foreground: #FFFFFF;
+
+    /* Tertiary */
+    --color-tertiary: #8A8477;
+    --color-tertiary-foreground: #FFFFFF;
+
+    /* Muted */
+    --color-muted: #EEECE7;
+    --color-muted-foreground: #858585;
+
+    /* Accent */
+    --color-accent: #F2EAE3;
+    --color-accent-foreground: #C85A32;
+
+    /* Card */
+    --color-card: #FFFFFF;
+    --color-card-foreground: #121212;
+
+    /* Border & Input */
+    --color-border: #E5E1DA;
+    --color-input: #E5E1DA;
+    --color-ring: #C85A32;
+
+    /* Status Colors */
+    --color-success: #39845A;
+    --color-warning: #D99A35;
+    --color-danger: #C94040;
+    --color-info: #5685A8;
+
+    /* Additional Palette */
+    --color-ochre-light: #F5E1D8;
+    --color-taupe-light: #E9E5DC;
+    --color-dark: #121212;
+}
