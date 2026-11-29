@@ -31,9 +31,12 @@ import {
     LocationOnOutlined,
     Close,
     CheckCircleOutlined,
+    Sunny,
 } from "@mui/icons-material";
 import { ROUTES } from "../constants/routes.constant";
 import { useNavigate } from "react-router";
+import { useTheme } from "../hooks/useTheme";
+import { BsMoon } from "react-icons/bs";
 
 // Product data
 const products = [
@@ -148,6 +151,8 @@ function SectionHeading({ label, title, description }) {
 // Header
 function Header() {
     const navigate = useNavigate()
+    const { theme, toggleTheme } = useTheme()
+    console.log("theme :",theme)
     return (
         <AppBar
             position="sticky"
@@ -187,6 +192,11 @@ function Header() {
                         >
                             <span className="hidden sm:inline">Search</span>
                         </Button>
+
+                        <IconButton className="!bg-muted !text-primary" onClick={toggleTheme}>
+                            {theme === "dark" ? <BsMoon /> : <Sunny />
+                            }
+                        </IconButton>
 
                         <IconButton className="!bg-muted !text-primary">
                             <ShoppingBagOutlined />

@@ -1,6 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 @import "tailwindcss";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   TAILWIND THEME CONFIGURATION
+======================================== */
 
 @theme {
   /* Font aliases */
@@ -8,7 +13,11 @@
   --font-label-md: "Plus Jakarta Sans", sans-serif;
   --font-body-md: "Plus Jakarta Sans", sans-serif;
 
-  /* Typography scale */
+  /* Font family */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  /* Typography */
   --text-display-xl: 4.5rem;
   --text-display-lg: 3.25rem;
   --text-body-lg: 1.125rem;
@@ -17,82 +26,172 @@
   --text-label-md: 0.75rem;
   --text-label-sm: 0.6875rem;
 
-  /* Font family */
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-display: "Playfair Display", serif;
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 
-  /* Background & Foreground */
-  --color-background: #121212;
-  --color-foreground: #FAF9F5;
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
 
-  /* Primary */
-  --color-primary: #FAF9F5;
-  --color-primary-foreground: #121212;
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
 
-  /* Secondary */
-  --color-secondary: #C85A32;
-  --color-secondary-foreground: #FFFFFF;
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
 
-  /* Tertiary */
-  --color-tertiary: #A69F91;
-  --color-tertiary-foreground: #121212;
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
-  /* Muted */
-  --color-muted: #242424;
-  --color-muted-foreground: #A09C94;
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
-  /* Accent */
-  --color-accent: #38271F;
-  --color-accent-foreground: #E58A65;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
 
-  /* Card */
-  --color-card: #1C1C1C;
-  --color-card-foreground: #FAF9F5;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-  /* Border & Input */
-  --color-border: #35332F;
-  --color-input: #35332F;
-  --color-ring: #C85A32;
-
-  /* Status Colors */
-  --color-success: #55A878;
-  --color-warning: #E5AD4E;
-  --color-danger: #E05A5A;
-  --color-info: #72A6CC;
+  /* Status colors */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
 
   /* Additional surfaces */
-  --color-surface: #1C1C1C;
-  --color-tertiary-light: #302E29;
+  --color-surface: var(--surface);
+  --color-tertiary-light: var(--tertiary-light);
 
   /* Additional palette */
-  --color-ochre-light: #38271F;
-  --color-taupe-light: #302E29;
-  --color-dark: #0B0B0B;
+  --color-ochre-light: var(--ochre-light);
+  --color-taupe-light: var(--taupe-light);
+  --color-dark: var(--dark);
 
+  /* Animation */
   --animate-shake: shake 0.55s ease-in-out;
-  
-    @keyframes shake {
-  
-      0%,
-      100% {
-        transform: translateX(0);
-      }
-  
-      10%,
-      30%,
-      50%,
-      70%,
-      90% {
-        transform: translateX(-1px);
-      }
-  
-      20%,
-      40%,
-      60%,
-      80% {
-        transform: translateX(12px);
-      }
+
+  @keyframes shake {
+
+    0%,
+    100% {
+      transform: translateX(0);
     }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+      transform: translateX(-1px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+      transform: translateX(12px);
+    }
+  }
+}
+
+/* ========================================
+   LIGHT THEME (DEFAULT)
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: #FAF9F5;
+  --foreground: #121212;
+
+  --primary: #121212;
+  --primary-foreground: #FAF9F5;
+
+  --secondary: #C85A32;
+  --secondary-foreground: #FFFFFF;
+
+  --tertiary: #8A8477;
+  --tertiary-foreground: #FFFFFF;
+
+  --muted: #EEECE7;
+  --muted-foreground: #858585;
+
+  --accent: #F2EAE3;
+  --accent-foreground: #C85A32;
+
+  --card: #FFFFFF;
+  --card-foreground: #121212;
+
+  --border: #E5E1DA;
+  --input: #E5E1DA;
+  --ring: #C85A32;
+
+  --success: #39845A;
+  --warning: #D99A35;
+  --danger: #C94040;
+  --info: #5685A8;
+
+  --surface: #FAF9F5;
+  --tertiary-light: #E9E5DC;
+
+  --ochre-light: #F5E1D8;
+  --taupe-light: #E9E5DC;
+  --dark: #121212;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #121212;
+  --foreground: #FAF9F5;
+
+  --primary: #FAF9F5;
+  --primary-foreground: #121212;
+
+  --secondary: #C85A32;
+  --secondary-foreground: #FFFFFF;
+
+  --tertiary: #A69F91;
+  --tertiary-foreground: #121212;
+
+  --muted: #242424;
+  --muted-foreground: #A09C94;
+
+  --accent: #38271F;
+  --accent-foreground: #E58A65;
+
+  --card: #1C1C1C;
+  --card-foreground: #FAF9F5;
+
+  --border: #35332F;
+  --input: #35332F;
+  --ring: #C85A32;
+
+  --success: #55A878;
+  --warning: #E5AD4E;
+  --danger: #E05A5A;
+  --info: #72A6CC;
+
+  --surface: #1C1C1C;
+  --tertiary-light: #302E29;
+
+  --ochre-light: #38271F;
+  --taupe-light: #302E29;
+  --dark: #0B0B0B;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+body {
+  @apply bg-background text-foreground;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Global Chrome Autofill Background Fix */
