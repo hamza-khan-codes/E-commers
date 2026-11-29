@@ -147,6 +147,7 @@ function SectionHeading({ label, title, description }) {
 
 // Header
 function Header() {
+    const navigate = useNavigate()
     return (
         <AppBar
             position="sticky"
@@ -167,12 +168,13 @@ function Header() {
                         </Typography>
 
                         <Box className="hidden lg:flex items-center gap-8">
-                            {["Collection", "Exhibits", "Archive"].map((item) => (
+                            {[{name:"Collection",path:ROUTES.COLLECTION}].map(({name,path}) => (
                                 <Button
-                                    key={item}
+                                    key={name}
+                                    onClick={()=>navigate(path)}
                                     className="!font-sans !text-label-md !uppercase !tracking-wider !text-muted-foreground hover:!text-secondary"
                                 >
-                                    {item}
+                                    {name}
                                 </Button>
                             ))}
                         </Box>

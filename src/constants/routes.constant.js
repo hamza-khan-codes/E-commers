@@ -1,10 +1,12 @@
 const ROUTES = {
-    HOME: "/",
-    BUYNOW: "/user/buynow/:productId",
-    COLLECTION: "/user/collection",
-    LOGIN: "/user/login",
-    REGISTER: "/user/register",
-    PRODUCTDETAIL:"/user/productdetail/:productId"
+    HOME: "/E-commers/",
+    BUYNOW: "/E-commers/user/buynow/:productId",
+    BUYNOWFN: (id) =>`/E-commers/user/buynow/${id}`,
+    COLLECTION: "/E-commers/user/collection",
+    LOGIN: "/E-commers/user/login",
+    REGISTER: "/E-commers/user/register",
+    PRODUCTDETAIL:"/E-commers/user/productdetail/:productId",
+    PRODUCTDETAILFN: (id) => `/E-commers/user/productdetail/${id}`
 }
 
 

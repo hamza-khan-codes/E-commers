@@ -12,11 +12,9 @@ export default function AppRoute() {
   return (
     <Routes>
       <Route path={R.HOME} element={<Home />} />
-      <Route element={<ProtectedRoute />}>
         <Route path={R.COLLECTION} element={<Collection />} />
         <Route path={R.PRODUCTDETAIL} element={<ProductDetails />} />
         <Route path={R.BUYNOW} element={<Checkout />} />
-      </Route>
       <Route path={R.LOGIN} element={<Login />} />
       <Route path={R.REGISTER} element={<Register />} />
 

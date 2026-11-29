@@ -36,6 +36,8 @@ import {
     CheckCircle,
 } from "@mui/icons-material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import { NOTFOUND, PRODUCTS } from "../data/products";
+import { useParams } from "react-router";
 
 const Field = ({
     label,
@@ -118,21 +120,73 @@ const SmallLabel = ({ children, className = "" }) => (
     </Typography>
 );
 
-export default function Checkout() {
+export default function Checkout({ product }) {
+    const { productId } = useParams()
+    const PRODUCT = PRODUCTS.find((p) => (p.id == productId))
+    const selectedProduct = PRODUCT || NOTFOUND
+
+    
+
+    const productPrice = Number(selectedProduct.price || 0);
+    const productQuantity = Number(selectedProduct.quantity || 1);
+    const currency = selectedProduct.currency || "USD";
+    const subtotal = productPrice * productQuantity;
+    const formatPrice = (amount) => new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency,
+    }).format(amount);
+
     const [smsEnabled, setSmsEnabled] = useState(true);
     const [paymentStatus, setPaymentStatus] = useState("idle");
+    const [checkoutData, setCheckoutData] = useState(null);
 
     const handleAcquisition = (event) => {
         event.preventDefault();
 
         if (paymentStatus === "loading") return;
 
-        setPaymentStatus("loading");
+        const formData = new FormData(event.currentTarget);
+        const data = Object.fromEntries(formData.entries());
 
-        // Demo interaction only. No real payment is processed.
-        setTimeout(() => {
-            setPaymentStatus("demo");
-        }, 1600);
+        const checkoutData = {
+            orderId: crypto.randomUUID(),
+            customer: {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+            },
+            shippingAddress: {
+                country: data.country,
+                street: data.streetAddress,
+                city: data.city,
+                state: data.state,
+                postalCode: data.postalCode,
+            },
+            product: {
+                id: selectedProduct.id || selectedProduct._id || "",
+                name: selectedProduct.name || "",
+                category: selectedProduct.category || "",
+                image: selectedProduct.image || selectedProduct.imageUrl || "",
+                color: selectedProduct.color || "",
+                size: selectedProduct.size || "",
+                quantity: productQuantity,
+                price: productPrice,
+            },
+            payment: {
+                method: "card",
+                status: "pending",
+            },
+            smsUpdates: smsEnabled,
+            total: subtotal,
+            currency,
+            createdAt: new Date().toISOString(),
+        };
+
+        setCheckoutData(checkoutData);
+        console.log("Checkout Data:", checkoutData);
+
+        setPaymentStatus("loading");
+        setTimeout(() => setPaymentStatus("demo"), 1600);
     };
 
     const countries = [
@@ -273,22 +327,28 @@ export default function Checkout() {
 
                                     <Box className="bg-muted rounded-full px-3 py-1">
                                         <SmallLabel className="text-primary">
-                                            Edition N°04 • Ref. #12-840
+                                            {selectedProduct.edition || "Selected Product"} • Ref. #{selectedProduct.id || selectedProduct._id || "—"}
                                         </SmallLabel>
                                     </Box>
                                 </Stack>
 
                                 <Stack direction="row" spacing={2} alignItems="flex-start">
                                     <Box className="relative w-28 h-36 shrink-0 overflow-hidden rounded-lg bg-muted group">
-                                        <Box
-                                            component="img"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1qg9UwKFdTcAEDT3o2KUwcheRUlovig_C4Yp7SqtU9OdZIuFh0you_eOLsa8-Ven0_Z8ect6uq3hP2SD32xq9jubyBwILCak2owq9mfSGXJXz_qQKoncBvFO77-i8yaHaHvVh1jeUjUaIk8x39CTvoCsb3-qdD0x8vTM8nKznTduwAEINnlUFMpe6gaG9MpCHHX2j7d8cLQRqET3aPtk4i45MGKGUfUu0hS4Gckg"
-                                            alt="Chalk stone wool double-breasted trench coat"
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                        />
+                                        {selectedProduct.image || selectedProduct.imageUrl ? (
+                                            <Box
+                                                component="img"
+                                                src={selectedProduct.image || selectedProduct.imageUrl}
+                                                alt={selectedProduct.name || "Selected product"}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                        ) : (
+                                            <Box className="w-full h-full flex items-center justify-center text-xs text-muted-foreground">
+                                                No image
+                                            </Box>
+                                        )}
 
                                         <Box className="absolute top-2 left-2 bg-primary/90 text-primary-foreground px-2 py-1 rounded">
-                                            <SmallLabel>Archival</SmallLabel>
+                                            <SmallLabel>{selectedProduct.badge || "Selected"}</SmallLabel>
                                         </Box>
                                     </Box>
 
@@ -299,11 +359,11 @@ export default function Checkout() {
                                     >
                                         <Box>
                                             <SmallLabel className="text-secondary">
-                                                Outerwear Archive
+                                                {selectedProduct.category || "Product"}
                                             </SmallLabel>
 
                                             <Typography className="font-display text-lg sm:text-xl leading-tight text-primary mt-1">
-                                                N°12 Oblique Double-Breasted Wool Trench
+                                                {selectedProduct.name || "No product selected"}
                                             </Typography>
 
                                             <Stack
@@ -316,7 +376,7 @@ export default function Checkout() {
                                                 <Box className="w-2.5 h-2.5 rounded-full bg-[#E6E1DA]" />
 
                                                 <Typography className="text-xs text-muted-foreground">
-                                                    Chalk Stone
+                                                    {selectedProduct.color || "Color not selected"}
                                                 </Typography>
 
                                                 <Typography className="text-xs text-muted-foreground">
@@ -324,11 +384,11 @@ export default function Checkout() {
                                                 </Typography>
 
                                                 <Typography className="text-xs text-primary">
-                                                    Size EU 48
+                                                    Size {selectedProduct.size || "—"}
                                                 </Typography>
 
                                                 <Typography className="text-xs text-muted-foreground">
-                                                    / Qty 1
+                                                    / Qty {productQuantity}
                                                 </Typography>
                                             </Stack>
                                         </Box>
@@ -344,10 +404,7 @@ export default function Checkout() {
                                             </SmallLabel>
 
                                             <Typography className="font-display text-xl text-primary">
-                                                $840{" "}
-                                                <span className="font-sans text-xs text-muted-foreground">
-                                                    USD
-                                                </span>
+                                                {formatPrice(subtotal)}
                                             </Typography>
                                         </Stack>
                                     </Stack>
@@ -365,7 +422,7 @@ export default function Checkout() {
                                                 Subtotal Value
                                             </Typography>
                                             <Typography className="text-sm text-primary font-medium">
-                                                $840.00
+                                                {formatPrice(subtotal)}
                                             </Typography>
                                         </Stack>
 
@@ -421,10 +478,10 @@ export default function Checkout() {
 
                                                 <Box className="text-right">
                                                     <Typography className="font-display text-3xl text-primary">
-                                                        $840.00
+                                                        {formatPrice(subtotal)}
                                                     </Typography>
                                                     <SmallLabel className="text-muted-foreground">
-                                                        USD
+                                                        {currency}
                                                     </SmallLabel>
                                                 </Box>
                                             </Stack>
@@ -635,6 +692,7 @@ export default function Checkout() {
                                         />
 
                                         <Field
+                                            name="email"
                                             label="Correspondence Email (Courier Real-Time Tracking)"
                                             type="email"
                                             defaultValue="julian.vane@archival-vault.ch"
@@ -700,6 +758,7 @@ export default function Checkout() {
 
                                             <TextField
                                                 select
+                                                name="country"
                                                 fullWidth
                                                 defaultValue={countries[0]}
                                                 size="medium"
@@ -732,12 +791,14 @@ export default function Checkout() {
 
                                         <Box className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <Field
+                                                name="firstName"
                                                 label="First Name"
                                                 defaultValue="Julian"
                                                 required
                                             />
 
                                             <Field
+                                                name="lastName"
                                                 label="Last Name"
                                                 defaultValue="Vane"
                                                 required
@@ -745,6 +806,7 @@ export default function Checkout() {
                                         </Box>
 
                                         <Field
+                                            name="streetAddress"
                                             label="Street Address & Residence"
                                             defaultValue="742 Evergreen Terrace, Residence 4B"
                                             required
@@ -752,18 +814,21 @@ export default function Checkout() {
 
                                         <Box className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                             <Field
+                                                name="city"
                                                 label="City"
                                                 defaultValue="San Francisco"
                                                 required
                                             />
 
                                             <Field
+                                                name="state"
                                                 label="State / Region"
                                                 defaultValue="CA"
                                                 required
                                             />
 
                                             <Field
+                                                name="postalCode"
                                                 label="Postal Code"
                                                 defaultValue="94102"
                                                 required
@@ -815,7 +880,6 @@ export default function Checkout() {
 
                                                 <Field
                                                     placeholder="Card Number"
-                                                    defaultValue="4242 •••• •••• 9821"
                                                     slotProps={{
                                                         input: {
                                                             endAdornment: (
@@ -830,13 +894,11 @@ export default function Checkout() {
                                                 <Box className="grid grid-cols-2 gap-3">
                                                     <Field
                                                         placeholder="MM / YY"
-                                                        defaultValue="11 / 28"
                                                     />
 
                                                     <Field
                                                         placeholder="CVC"
                                                         type="password"
-                                                        defaultValue="123"
                                                         slotProps={{
                                                             htmlInput: {
                                                                 maxLength: 4,
@@ -914,7 +976,7 @@ export default function Checkout() {
                                                     spacing={1}
                                                 >
                                                     <Typography className="font-display text-xl text-primary-foreground">
-                                                        $840 USD
+                                                        {formatPrice(subtotal)}
                                                     </Typography>
 
                                                     <ArrowForward />
@@ -971,6 +1033,102 @@ export default function Checkout() {
                                         ))}
                                     </Box>
                                 </Box>
+
+                                {checkoutData && (
+                                    <Paper
+                                        elevation={0}
+                                        className="!mt-5 !bg-muted !rounded-xl !p-5 sm:!p-6"
+                                    >
+                                        <Stack spacing={2}>
+                                            <Stack
+                                                direction="row"
+                                                alignItems="center"
+                                                justifyContent="space-between"
+                                                flexWrap="wrap"
+                                                gap={1}
+                                            >
+                                                <Typography className="font-display text-xl text-primary">
+                                                    Order Details
+                                                </Typography>
+                                                <SmallLabel className="text-secondary">
+                                                    {paymentStatus === "demo" ? "Demo Submitted" : "Order Created"}
+                                                </SmallLabel>
+                                            </Stack>
+
+                                            <Typography className="text-xs text-muted-foreground break-all">
+                                                Order ID: {checkoutData.orderId}
+                                            </Typography>
+
+                                            <Divider className="!border-border" />
+
+                                            <Stack spacing={1}>
+                                                <SmallLabel className="text-muted-foreground">Customer</SmallLabel>
+                                                <Typography className="text-sm text-primary">
+                                                    {checkoutData.customer.firstName} {checkoutData.customer.lastName}
+                                                </Typography>
+                                                <Typography className="text-sm text-muted-foreground">
+                                                    {checkoutData.customer.email}
+                                                </Typography>
+                                            </Stack>
+
+                                            <Divider className="!border-border" />
+
+                                            <Stack spacing={1}>
+                                                <SmallLabel className="text-muted-foreground">Shipping Address</SmallLabel>
+                                                <Typography className="text-sm text-primary">
+                                                    {checkoutData.shippingAddress.street}
+                                                </Typography>
+                                                <Typography className="text-sm text-muted-foreground">
+                                                    {checkoutData.shippingAddress.city}, {checkoutData.shippingAddress.state} {checkoutData.shippingAddress.postalCode}
+                                                </Typography>
+                                                <Typography className="text-sm text-muted-foreground">
+                                                    {checkoutData.shippingAddress.country}
+                                                </Typography>
+                                            </Stack>
+
+                                            <Divider className="!border-border" />
+
+                                            <Stack spacing={1}>
+                                                <SmallLabel className="text-muted-foreground">Product</SmallLabel>
+                                                <Typography className="text-sm text-primary">
+                                                    {checkoutData.product.name}
+                                                </Typography>
+                                                <Typography className="text-xs text-muted-foreground">
+                                                    Ref. {checkoutData.product.id} · {checkoutData.product.color} · Size {checkoutData.product.size} · Qty {checkoutData.product.quantity}
+                                                </Typography>
+                                            </Stack>
+
+                                            <Divider className="!border-border" />
+
+                                            <Stack
+                                                direction="row"
+                                                alignItems="center"
+                                                justifyContent="space-between"
+                                                gap={2}
+                                            >
+                                                <Box>
+                                                    <SmallLabel className="text-muted-foreground">Payment</SmallLabel>
+                                                    <Typography className="text-sm text-primary capitalize">
+                                                        {checkoutData.payment.method} · {checkoutData.payment.status}
+                                                    </Typography>
+                                                    <Typography className="text-xs text-muted-foreground">
+                                                        SMS updates: {checkoutData.smsUpdates ? "Enabled" : "Disabled"}
+                                                    </Typography>
+                                                </Box>
+                                                <Typography className="font-display text-2xl text-primary">
+                                                    {new Intl.NumberFormat("en-US", {
+                                                        style: "currency",
+                                                        currency: checkoutData.currency,
+                                                    }).format(checkoutData.total)}
+                                                </Typography>
+                                            </Stack>
+
+                                            <Typography className="text-[11px] text-muted-foreground">
+                                                Created: {new Date(checkoutData.createdAt).toLocaleString()}
+                                            </Typography>
+                                        </Stack>
+                                    </Paper>
+                                )}
                             </Paper>
 
                             {/* CONCIERGE SUPPORT */}
